@@ -20,7 +20,7 @@ public:
     static constexpr double MAX_INTERVAL_HOURS = 50000.0;
     static constexpr double MAX_HOURS = 200000.0;
     static constexpr double MAX_HOURS_PER_ENTRY = 24.0;
-    static constexpr double ADVISORY_FRACTION; // advisory at 90% of the interval
+    static constexpr double ADVISORY_FRACTION = 0.9; // advisory at 90% of the interval
 
     Component(const std::string& id, const std::string& name, double maintenanceIntervalHours,
                 double hoursSinceMaintenance);
@@ -31,7 +31,7 @@ public:
     Component& operator=(const Component&) = delete;
 
     const std::string& getId() const {return id_; }
-    const std::string& getName() const {return name; }
+    const std::string& getName() const {return name_; }
     double getMaintenanceInterval() const {return maintenanceInterval_; }
     double getHoursSinceMaintenance() const {return hoursSinceMaintenance_; }
 
@@ -43,6 +43,8 @@ public:
 
     Status getStatus() const;
 
+    virtual std::string getType() const = 0;
+
     virtual void printDetails(std::ostream& out) const;
 
     protected:
@@ -52,5 +54,5 @@ public:
         std::string id_;
         std::string name_;
         double maintenanceInterval_;
-        double hoursSinceMaintenance;
+        double hoursSinceMaintenance_;
 };

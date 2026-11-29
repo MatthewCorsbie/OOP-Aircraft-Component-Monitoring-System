@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sample data for the Aircraft Component Monitoring System.
+     Expected statuses:
+       ENG-001 Normal | ENG-002 Advisory (EGT) | ENG-003 Unknown (no readings)
+       LDG-001 Normal | LDG-002 Maintenance Required (brake wear) | LDG-003 Advisory (cycles) -->
+<components>
+  <engine id="ENG-001" name="No.1 Engine (Left)" interval="500" hoursSince="120.5"
+          egt="870" oilPressure="45" vibration="0.6"/>
+  <engine id="ENG-002" name="No.2 Engine (Right)" interval="500" hoursSince="210"
+          egt="915" oilPressure="42" vibration="0.8"/>
+  <engine id="ENG-003" name="Spare Engine" interval="500" hoursSince="0"/>
+  <landingGear id="LDG-001" name="Nose Gear" interval="600" hoursSince="80"
+               cycleLimit="20000" cycles="6400" brakeWear="0" tyrePressure="200"/>
+  <landingGear id="LDG-002" name="Main Gear Left" interval="600" hoursSince="80"
+               cycleLimit="20000" cycles="6400" brakeWear="92" tyrePressure="198"/>
+  <landingGear id="LDG-003" name="Main Gear Right" interval="600" hoursSince="80"
+               cycleLimit="20000" cycles="18500" brakeWear="41" tyrePressure="202"/>
+</components>
