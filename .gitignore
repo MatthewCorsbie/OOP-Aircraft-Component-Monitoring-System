@@ -1,0 +1,6 @@
+# CMake build output
+build/
+
+# Visual Studio / VS Code generated files
+.vs/
+out/
