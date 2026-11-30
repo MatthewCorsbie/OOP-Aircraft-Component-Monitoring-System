@@ -1,18 +1,120 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Sample data for the Aircraft Component Monitoring System.
-     Expected statuses:
-       ENG-001 Normal | ENG-002 Advisory (EGT) | ENG-003 Unknown (no readings)
-       LDG-001 Normal | LDG-002 Maintenance Required (brake wear) | LDG-003 Advisory (cycles) -->
+<!-- Larger test file for the Aircraft Component Monitoring System: 36 components.
+     Covers every status, every threshold just below / exactly on / just above,
+     components with several issues, and components with no readings.
+     Expected status of each component is given in the comment above it.
+     Expected totals: 8 Normal, 14 Advisory, 11 Maintenance Required, 3 Unknown
+     (14 NOT SERVICEABLE). -->
 <components>
-  <engine id="ENG-001" name="No.1 Engine (Left)" interval="500" hoursSince="120.5"
-          egt="870" oilPressure="45" vibration="0.6"/>
-  <engine id="ENG-002" name="No.2 Engine (Right)" interval="500" hoursSince="210"
-          egt="915" oilPressure="42" vibration="0.8"/>
-  <engine id="ENG-003" name="Spare Engine" interval="500" hoursSince="0"/>
-  <landingGear id="LDG-001" name="Nose Gear" interval="600" hoursSince="80"
-               cycleLimit="20000" cycles="6400" brakeWear="0" tyrePressure="200"/>
-  <landingGear id="LDG-002" name="Main Gear Left" interval="600" hoursSince="80"
-               cycleLimit="20000" cycles="6400" brakeWear="92" tyrePressure="198"/>
-  <landingGear id="LDG-003" name="Main Gear Right" interval="600" hoursSince="80"
-               cycleLimit="20000" cycles="18500" brakeWear="41" tyrePressure="202"/>
+  <!-- ===== Engines (Advisory: EGT >= 900, oil < 30, vibration >= 1.0;
+       Maintenance Required: EGT >= 950, oil < 25, vibration >= 1.5) ===== -->
+  <!-- ENG-101: Normal - all readings healthy -->
+  <engine id="ENG-101" name="Engine A1 Left" interval="500" hoursSince="100"
+          egt="850" oilPressure="45" vibration="0.5"/>
+  <!-- ENG-102: Normal - every value just inside Normal -->
+  <engine id="ENG-102" name="Engine A1 Right" interval="500" hoursSince="449.9"
+          egt="899.9" oilPressure="30" vibration="0.99"/>
+  <!-- ENG-103: Advisory - EGT exactly 900 -->
+  <engine id="ENG-103" name="Engine A2 Left" interval="500" hoursSince="120"
+          egt="900" oilPressure="45" vibration="0.5"/>
+  <!-- ENG-104: Advisory - oil 29.9 (below 30) -->
+  <engine id="ENG-104" name="Engine A2 Right" interval="500" hoursSince="120"
+          egt="860" oilPressure="29.9" vibration="0.5"/>
+  <!-- ENG-105: Advisory - vibration exactly 1.0 -->
+  <engine id="ENG-105" name="Engine A3 Left" interval="500" hoursSince="120"
+          egt="860" oilPressure="45" vibration="1"/>
+  <!-- ENG-106: Advisory - 450 of 500 h (90%) -->
+  <engine id="ENG-106" name="Engine A3 Right" interval="500" hoursSince="450"
+          egt="860" oilPressure="45" vibration="0.5"/>
+  <!-- ENG-107: Advisory - EGT 949.9 (just below limit) -->
+  <engine id="ENG-107" name="Engine A4 Left" interval="500" hoursSince="120"
+          egt="949.9" oilPressure="45" vibration="0.5"/>
+  <!-- ENG-108: Advisory - oil exactly 25 (not below 25) -->
+  <engine id="ENG-108" name="Engine A4 Right" interval="500" hoursSince="120"
+          egt="860" oilPressure="25" vibration="0.5"/>
+  <!-- ENG-109: Maintenance Required - EGT exactly 950 -->
+  <engine id="ENG-109" name="Engine A5 Left" interval="500" hoursSince="120"
+          egt="950" oilPressure="45" vibration="0.5"/>
+  <!-- ENG-110: Maintenance Required - oil 24.9 (below 25) -->
+  <engine id="ENG-110" name="Engine A5 Right" interval="500" hoursSince="120"
+          egt="860" oilPressure="24.9" vibration="0.5"/>
+  <!-- ENG-111: Maintenance Required - vibration exactly 1.5 -->
+  <engine id="ENG-111" name="Engine A6 Left" interval="500" hoursSince="120"
+          egt="860" oilPressure="45" vibration="1.5"/>
+  <!-- ENG-112: Maintenance Required - 500 of 500 h (overdue) -->
+  <engine id="ENG-112" name="Engine A6 Right" interval="500" hoursSince="500"
+          egt="860" oilPressure="45" vibration="0.5"/>
+  <!-- ENG-113: Advisory - four advisories, nothing worse -->
+  <engine id="ENG-113" name="Engine A7 Left" interval="500" hoursSince="460"
+          egt="920" oilPressure="28" vibration="1.2"/>
+  <!-- ENG-114: Maintenance Required - four issues at once -->
+  <engine id="ENG-114" name="Engine A7 Right" interval="500" hoursSince="520"
+          egt="960" oilPressure="20" vibration="1.8"/>
+  <!-- ENG-115: Unknown - no readings -->
+  <engine id="ENG-115" name="Spare Engine 1" interval="500" hoursSince="0"/>
+  <!-- ENG-116: Unknown - no readings AND overdue - Unknown wins -->
+  <engine id="ENG-116" name="Spare Engine 2" interval="500" hoursSince="600"/>
+  <!-- ENG-117: Normal - extreme but valid values -->
+  <engine id="ENG-117" name="Engine A8 Left" interval="50000" hoursSince="1000"
+          egt="-60" oilPressure="200" vibration="0"/>
+  <!-- ENG-118: Normal - just overhauled -->
+  <engine id="ENG-118" name="Engine A8 Right" interval="500" hoursSince="0"
+          egt="700" oilPressure="60" vibration="0.2"/>
+
+  <!-- ===== Landing gear (Advisory: brake wear >= 75, tyre outside 190-210, cycles >= 90% of limit;
+       Maintenance Required: brake wear >= 90, tyre outside 180-220, cycles >= limit) ===== -->
+  <!-- LDG-101: Normal - all readings healthy -->
+  <landingGear id="LDG-101" name="Nose Gear A1" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="200"/>
+  <!-- LDG-102: Normal - every value just inside Normal -->
+  <landingGear id="LDG-102" name="Main Gear A1 Left" interval="600" hoursSince="539.9"
+               cycleLimit="20000" cycles="17999" brakeWear="74.9" tyrePressure="190"/>
+  <!-- LDG-103: Normal - tyre exactly 210 -->
+  <landingGear id="LDG-103" name="Main Gear A1 Right" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="210"/>
+  <!-- LDG-104: Advisory - brake wear exactly 75 -->
+  <landingGear id="LDG-104" name="Nose Gear A2" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="75" tyrePressure="200"/>
+  <!-- LDG-105: Advisory - tyre 189.9 (low) -->
+  <landingGear id="LDG-105" name="Main Gear A2 Left" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="189.9"/>
+  <!-- LDG-106: Advisory - tyre 210.1 (high) -->
+  <landingGear id="LDG-106" name="Main Gear A2 Right" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="210.1"/>
+  <!-- LDG-107: Advisory - cycles 18000 (90% of limit) -->
+  <landingGear id="LDG-107" name="Nose Gear A3" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="18000" brakeWear="20" tyrePressure="200"/>
+  <!-- LDG-108: Advisory - 540 of 600 h (90%) -->
+  <landingGear id="LDG-108" name="Main Gear A3 Left" interval="600" hoursSince="540"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="200"/>
+  <!-- LDG-109: Advisory - tyre exactly 180 -->
+  <landingGear id="LDG-109" name="Main Gear A3 Right" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="180"/>
+  <!-- LDG-110: Advisory - tyre exactly 220 -->
+  <landingGear id="LDG-110" name="Nose Gear A4" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="220"/>
+  <!-- LDG-111: Maintenance Required - brake wear exactly 90 -->
+  <landingGear id="LDG-111" name="Main Gear A4 Left" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="90" tyrePressure="200"/>
+  <!-- LDG-112: Maintenance Required - tyre 179.9 (too low) -->
+  <landingGear id="LDG-112" name="Main Gear A4 Right" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="179.9"/>
+  <!-- LDG-113: Maintenance Required - tyre 220.1 (too high) -->
+  <landingGear id="LDG-113" name="Nose Gear A5" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="220.1"/>
+  <!-- LDG-114: Maintenance Required - cycles at limit -->
+  <landingGear id="LDG-114" name="Main Gear A5 Left" interval="600" hoursSince="100"
+               cycleLimit="20000" cycles="20000" brakeWear="20" tyrePressure="200"/>
+  <!-- LDG-115: Maintenance Required - 600 of 600 h (overdue) -->
+  <landingGear id="LDG-115" name="Main Gear A5 Right" interval="600" hoursSince="600"
+               cycleLimit="20000" cycles="5000" brakeWear="20" tyrePressure="200"/>
+  <!-- LDG-116: Maintenance Required - four issues at once -->
+  <landingGear id="LDG-116" name="Nose Gear A6" interval="600" hoursSince="650"
+               cycleLimit="20000" cycles="21000" brakeWear="95" tyrePressure="170"/>
+  <!-- LDG-117: Unknown - no readings -->
+  <landingGear id="LDG-117" name="Spare Main Gear" interval="600" hoursSince="0"
+               cycleLimit="20000" cycles="0"/>
+  <!-- LDG-118: Normal - smallest cycle limit (1) -->
+  <landingGear id="LDG-118" name="Test Rig Gear" interval="600" hoursSince="10"
+               cycleLimit="1" cycles="0" brakeWear="0" tyrePressure="200"/>
 </components>
